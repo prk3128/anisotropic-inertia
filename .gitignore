@@ -11,3 +11,7 @@ log/
 
 # Other
 /src/ros2.repos
+
+# pixi environments
+.pixi
+*.egg-info

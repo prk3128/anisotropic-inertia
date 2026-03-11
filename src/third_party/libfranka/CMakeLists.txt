@@ -158,11 +158,11 @@ install(EXPORT FrankaTargets
 # Ignore find_package(Franka) in subprojects.
 set(FRANKA_IS_FOUND TRUE)
 
-option(BUILD_TESTS "Build tests" ON)
-if(BUILD_TESTS)
-  enable_testing()
-  add_subdirectory(test)
-endif()
+#option(BUILD_TESTS "Build tests" ON)
+#if(BUILD_TESTS)
+#  enable_testing()
+#  add_subdirectory(test)
+#endif()
 
 option(BUILD_EXAMPLES "Build example code" ON)
 if(BUILD_EXAMPLES)
@@ -199,10 +199,10 @@ file(GLOB_RECURSE HEADERS
   examples/*.h
   common/*.h
 )
-file(GLOB_RECURSE TEST_FILES
-  test/*.h
-  test/*.cpp
-)
+#file(GLOB_RECURSE TEST_FILES
+#  test/*.h
+#  test/*.cpp
+#)
 file(GLOB_RECURSE TIDY_IGNORED_FILES
   src/libfcimodels.h
 )

@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    joint1_friction_coulomb: 0.3
+    joint1_friction_viscous: 0.2
+    joint2_friction_coulomb: 0.3
+    joint2_friction_viscous: 0.2
+    joint3_friction_coulomb: 0.3
+    joint3_friction_viscous: 0.2
+    joint4_friction_coulomb: 0.3
+    joint4_friction_viscous: 0.2
+    joint5_friction_coulomb: 0.3
+    joint5_friction_viscous: 0.2
+    joint6_friction_coulomb: 0.15 
+    joint6_friction_viscous: 0.15 
+    joint7_friction_coulomb: 0.1 
+    joint7_friction_viscous: 0.1 

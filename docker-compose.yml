@@ -1,0 +1,23 @@
+# colcon gcc git rviz2 should be installed in addition
+version: "3.9"
+services:
+  docker-jammy-humble:
+    container_name: full-impedance-humble
+    image: ros:humble-ros-base-jammy
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    privileged: true
+    network_mode: host
+    # ports:
+    # # HOST_PORT:CONTAINER_PORT
+    #   - "8080:80"
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      # - /tmp/.X11-unix:/tmp/.X11-unix
+      - /home/$USER/Workspace/full_impedance:/home/$USER/Workspace/full_impedance
+      - /dev/input:/dev/input

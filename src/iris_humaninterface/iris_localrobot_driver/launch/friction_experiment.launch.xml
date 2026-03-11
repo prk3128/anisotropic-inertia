@@ -1,0 +1,17 @@
+<launch>
+
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+
+
+  <!-- RIGHTARM GROUP -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_localrobot_driver" exec="friction_compensation_experiment_260225" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_robot_params.yaml"/>
+    </node>
+  </group>
+
+  
+</launch>

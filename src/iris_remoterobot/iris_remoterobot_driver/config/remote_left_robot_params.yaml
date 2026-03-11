@@ -1,0 +1,30 @@
+/**:
+  ros__parameters:
+    robot_ip: 192.168.50.221
+    robot_place: remote
+    robot_side: left
+    package_path: /home/iris/ros2/HS_ws/src/iris_remoterobot/iris_remoterobot_driver
+    WorldToBase_Roll: 0.0
+    WorldToBase_Pitch: 0.0
+    WorldToBase_Yaw: 0.0
+    Load_mass: 0.5
+    Load_CoM_x: 0.0
+    Load_CoM_y: 0.0
+    Load_CoM_z: 0.0413412
+    Cart_Pos_Stiffness: [3000.0, 0.0, 0.0
+                        ,0.0, 3000.0, 0.0
+                        ,0.0, 0.0, 3000.0]
+    Cart_Pos_Damping: [50.0, 0.0, 0.0
+                      ,0.0, 50.0, 0.0
+                      ,0.0, 0.0, 50.0]
+    Cart_Rot_Stiffness: [100.0, 0.0, 0.0
+                        ,0.0, 100.0, 0.0
+                        ,0.0, 0.0, 100.0]
+    Cart_Rot_Damping: [10.0, 0.0, 0.0
+                      ,0.0, 10.0, 0.0
+                      ,0.0, 0.0, 10.0]
+    Joint_Stiffness: [600.0, 600.0, 600.0, 600.0, 250.0, 180.0, 50.0]
+    Joint_Damping: [25.0, 25.0, 25.0, 25.0, 12.0, 7.0, 1.5]
+    HapticGlove_Topic: "/SG_left/averageflexion"
+    get_force_feedforward: false
+    force_feedforward_scale: 0.1

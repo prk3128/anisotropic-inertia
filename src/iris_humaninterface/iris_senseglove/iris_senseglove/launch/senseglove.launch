@@ -1,0 +1,6 @@
+<launch>
+
+  <node pkg="iris_senseglove" exec="senseglove_nova_node" name="senseglove_nova_node" output="screen"/>
+  <node pkg="iris_senseglove" exec="senseglove_rohand_connector" name="senseglove_rohand_connector" output="screen"/>
+
+</launch>

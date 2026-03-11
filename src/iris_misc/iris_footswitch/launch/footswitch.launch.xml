@@ -1,0 +1,6 @@
+<launch>
+
+  <node pkg="iris_footswitch" exec="footswitch_data_acquisition_node" output="screen"/>
+  <node pkg="iris_footswitch" exec="footswitch_publisher_node" output="screen"/>
+
+</launch>

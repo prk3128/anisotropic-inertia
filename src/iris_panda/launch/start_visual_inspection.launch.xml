@@ -1,0 +1,13 @@
+<launch>
+
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_remote" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_panda)/robots/telemedicine_robot.urdf.xacro')"/>
+    </node>
+
+    <node pkg="iris_panda" exec="panda_rate_control" output="screen">
+        <param from="$(find-pkg-share iris_panda)/config/robot_params_visual.yaml"/>
+    </node>
+
+    <include file="$(find-pkg-share spacenav)/launch/static_deadband-launch.py"/>
+
+</launch>

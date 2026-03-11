@@ -1,0 +1,34 @@
+<launch>
+
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+  <!-- LEFTARM GROUP -->
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_leftarm)"/>
+    <node pkg="iris_teleop" exec="TeleopControllerLocal">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+    <node pkg="iris_teleop" exec="TeleopControllerRemote">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+  </group> -->
+
+  <!-- RIGHTARM GROUP -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_teleop" exec="TeleopControllerLocal">
+      <remap from="/$(arg ns_rightarm)/Teleop_RemoteToLocal" to="/$(arg ns_rightarm)/Teleop_RemoteToLocal_Delayed"/>
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+    <node pkg="iris_teleop" exec="TeleopControllerRemote">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+      <remap from="/$(arg ns_rightarm)/Teleop_LocalToRemote" to="/$(arg ns_rightarm)/Teleop_LocalToRemote_Delayed"/>
+    </node>
+
+    <node pkg="iris_teleop" exec="TimeDelayGenerator">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams_TimeDelay.yaml"/>
+    </node>
+  </group>
+  
+</launch>

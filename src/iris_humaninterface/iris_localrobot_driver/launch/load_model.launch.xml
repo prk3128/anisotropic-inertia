@@ -1,0 +1,17 @@
+<launch>
+
+  <!-- Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_local" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_localrobot_driver)/robots/operatorstation.urdf.xacro')"/>
+    <remap from="/robot_description" to="/operatorstation/robot_description"/>
+  </node>
+
+  <!-- Joint State Publisher GUI -->
+  <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" name="joint_state_publisher_gui_local">
+    <remap from="/robot_description" to="/operatorstation/robot_description"/>
+  </node>
+
+  <!-- RVIZ -->
+  <!-- <node pkg="rviz2" exec="rviz2" name="rviz2"/> -->
+
+</launch>

@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    topic_localtoremote: "Teleop_LocalToRemote"
+    topic_remotetolocal: "Teleop_RemoteToLocal"
+    topic_localtoremote_delayed: "Teleop_LocalToRemote_Delayed"
+    topic_remotetolocal_delayed: "Teleop_RemoteToLocal_Delayed"
+
+    time_delay: 0.25
+

@@ -1,0 +1,27 @@
+/**:
+  ros__parameters:
+    robot_ip: 192.168.50.231
+    robot_place: local
+    robot_side: right
+    package_path: /home/iris/Work/HyperrealisticSetup/src/iris_humaninterface/iris_localrobot_driver
+    # WorldToBase_Roll: 0.831
+    # WorldToBase_Pitch: 0.212
+    # WorldToBase_Yaw: 0.155
+    WorldToBase_Roll: 0.0
+    WorldToBase_Pitch: 0.0
+    WorldToBase_Yaw: 0.0
+    Load_mass: 0.1
+    Load_CoM_x: 0.0
+    Load_CoM_y: 0.0
+    Load_CoM_z: 0.08
+    get_force_feedback: true
+    force_feedback_scale: 1.0 #1.0
+    get_position_feedback: false
+    position_feedback_stiffness_pos: 1000.0
+    position_feedback_damping_pos: 0.1
+    position_feedback_stiffness_ori: 0.0
+    position_feedback_damping_ori: 0.0
+    ic_force_scale: 2.5
+    ic_torque_scale: 3.0
+    # ic_force_scale: 1.5
+    # ic_torque_scale: 2.0

@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    joint1_friction_coulomb: 0.817615
+    joint1_friction_viscous: 1.19767
+    joint2_friction_coulomb: 0.390729
+    joint2_friction_viscous: 1.49874
+    joint3_friction_coulomb: 0.848573
+    joint3_friction_viscous: 0.9192
+    joint4_friction_coulomb: 1.25961
+    joint4_friction_viscous: 0.267301
+    joint5_friction_coulomb: 0.794443
+    joint5_friction_viscous: 0.482963
+    joint6_friction_coulomb: 0.303513
+    joint6_friction_viscous: 0.151121
+    joint7_friction_coulomb: 0.14644
+    joint7_friction_viscous: 0.128944

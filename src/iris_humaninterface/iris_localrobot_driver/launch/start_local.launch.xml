@@ -1,0 +1,65 @@
+<launch>
+
+  <!-- Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_local" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_localrobot_driver)/robots/operatorstation.urdf.xacro')"/>
+    <remap from="/robot_description" to="/operatorstation/robot_description"/>
+    <remap from="/joint_states" to="/operatorstation/joint_states"/>
+  </node>
+
+  <!-- FOOTSWITCH -->
+  <node pkg="iris_footswitch" exec="footswitch_data_acquisition_node" output="screen"/>
+  <node pkg="iris_footswitch" exec="footswitch_publisher_node" output="screen"/>
+  
+  <!-- WE NEED JOINT STATE PUBLISHER LATER ON -->
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+  <!-- LEFTARM GROUP -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_leftarm)"/>
+    <node pkg="iris_localrobot_driver" exec="local_panda_driver" output="screen">
+      <param name="enable_inertia_comp" value="true"/>
+      <param name="enable_friction_comp" value="true"/>
+      <param name="enable_teleoperation" value="true"/>
+      <param name="mapping_type" value="Cartesian"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_robot_params.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_joint_names.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_gravity_params.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_friction_params.yaml"/>
+      <remap from="netft_data" to="local/netft_data"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_ft_params.yaml"/>
+      <remap from="netft_ready" to="local/netft_ready"/>
+      <remap from="netft_data" to="local/netft_data"/>
+    </node>
+    <node pkg="iris_teleop" exec="TeleopControllerLocal" output="screen"> 
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+  </group>
+  <!-- RIGHTARM GROUP -->
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_localrobot_driver" exec="local_panda_driver" output="screen">
+      <param name="enable_inertia_comp" value="true"/>
+      <param name="enable_friction_comp" value="true"/>
+      <param name="enable_teleoperation" value="true"/>
+      <param name="mapping_type" value="Cartesian"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_robot_params.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_joint_names.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_gravity_params.yaml"/>
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_friction_params.yaml"/>
+      <remap from="netft_data" to="local/netft_data"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_ft_params.yaml"/>
+      <remap from="netft_ready" to="local/netft_ready"/>
+      <remap from="netft_data" to="local/netft_data"/>
+    </node>
+    <node pkg="iris_teleop" exec="TeleopControllerLocal" output="screen">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+  </group> -->
+
+</launch>

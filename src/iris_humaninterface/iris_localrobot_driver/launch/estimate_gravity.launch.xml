@@ -1,0 +1,31 @@
+<launch>
+
+  <let name="ns_local_leftarm" value="local_leftarm"/>
+  <let name="ns_local_rightarm" value="local_rightarm"/>
+  <let name="ns_remote_leftarm" value="remote_leftarm"/>
+  <let name="ns_remote_rightarm" value="remote_rightarm"/>
+
+  <!-- LOCAL -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_local_leftarm)"/>
+    <node pkg="iris_localrobot_driver" exec="gravity_estimator" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_robot_params.yaml"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_ft_params.yaml"/>
+    </node>
+  </group> 
+
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_local_rightarm)"/>
+    <node pkg="iris_localrobot_driver" exec="gravity_estimator" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_robot_params.yaml"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_ft_params.yaml"/>
+    </node>
+  </group> -->
+
+
+  
+</launch>

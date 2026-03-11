@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    joint_names:
+      - remote_right_joint1
+      - remote_right_joint2
+      - remote_right_joint3
+      - remote_right_joint4
+      - remote_right_joint5
+      - remote_right_joint6
+      - remote_right_joint7

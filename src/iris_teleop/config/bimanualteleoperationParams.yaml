@@ -1,0 +1,27 @@
+/**:
+  ros__parameters:
+    # THESE ARE GENERAL TOPIC NAMES.
+    # BETTER NOT TO MODIFY THESE TOPIC NAMES. USE NAMESPACE IN LAUNCH FILE WHEN MULTIPLE TELEOPERATION SYSTEM IS REQUIRED.
+    topic_local: "Teleop_Local"
+    topic_localdesired: "Teleop_LocalDesired"
+    topic_localtoremote: "Teleop_LocalToRemote"
+    topic_remote: "Teleop_Remote"
+    topic_remotedesired: "Teleop_RemoteDesired"
+    topic_remotetolocal: "Teleop_RemoteToLocal"
+
+
+
+    # ROTATION MATRIX TO MAP MOTION AND FORCE BETWEEN LOCAL DEVICE AND REMOTE ROBOT. 
+    # MAKE SURE TO PUBLISH ALL THE TOPICS FROM THE DRIVER IN SOME FIXED FRAME. 
+    R_LocalBaseToRemoteBase: [1, 0, 0
+                            ,0, 1, 0
+                            ,0, 0, 1]
+
+    # POSE SCALE AND WRENCH SCALE. 
+    pose_scale_localtoremote: 1.0
+    pose_scale_remotetolocal: 1.0
+    wrench_scale_remotetolocal: 1.0
+    wrench_scale_localtoremote: 1.0
+
+    popc_type: 1
+    controller_activate: false

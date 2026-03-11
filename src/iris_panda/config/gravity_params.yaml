@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    gravity_earth_x: -0.130158
+    gravity_earth_y: -0.169601
+    gravity_earth_z: -9.80767
+    m_load: 0.201382
+    force_offset_x: -4.00127
+    force_offset_y: 5.50031
+    force_offset_z: -15.3847
+    torque_offset_x: -0.0538218
+    torque_offset_y: 0.102926
+    torque_offset_z: -0.276885
+    EE_x_Cload_x: 0.000455022
+    EE_x_Cload_y: -0.000126104
+    EE_x_Cload_z: -0.00186445

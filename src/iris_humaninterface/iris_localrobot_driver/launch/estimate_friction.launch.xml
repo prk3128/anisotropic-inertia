@@ -1,0 +1,29 @@
+<launch>
+
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+  <!-- LEFTARM GROUP -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_leftarm)"/>
+    <node pkg="iris_localrobot_driver" exec="friction_estimator_joint" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_left_robot_params.yaml"/>
+    </node>
+  </group>
+
+  <!-- RIGHTARM GROUP -->
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_localrobot_driver" exec="friction_estimator_joint" output="screen">
+      <param from="$(find-pkg-share iris_localrobot_driver)/config/local_right_robot_params.yaml"/>
+    </node>
+  </group> -->
+
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_localrobot_driver" exec="friction_estimator_joint" output="screen">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_robot_params.yaml"/>
+    </node>
+  </group> -->
+  
+</launch>

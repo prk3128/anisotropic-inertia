@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+
+  <link name="world"/>
+
+  <link name="pelvis"/>
+
+  <joint name="worldtopelvis" type="fixed">
+    <parent link="world"/>
+    <child link="pelvis"/>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:include filename="$(find iris_remoterobot_driver)/robots/panda_arm.xacro"/>
+  <xacro:include filename="$(find iris_remoterobot_driver)/robots/hand.xacro"/>
+
+  <xacro:panda_arm arm_id="remote_left" description_pkg='iris_remoterobot_driver' connected_to='pelvis' xyz='0.0 0.35 0.0' rpy='0 0 0' safety_distance="0.02"/>
+  <xacro:panda_arm arm_id="remote_right" description_pkg='iris_remoterobot_driver' connected_to='pelvis' xyz='0.0 -0.35 0.0' rpy='0 0 0' safety_distance="0.02"/>
+
+  <link name="remote_left_palm"/>
+  <joint name="remote_left_eetopalm" type="fixed">
+    <parent link="remote_left_link8"/>
+    <child link="remote_left_palm"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <link name="remote_right_palm"/>
+  <joint name="remote_right_eetopalm" type="fixed">
+    <parent link="remote_right_link8"/>
+    <child link="remote_right_palm"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+
+</robot>

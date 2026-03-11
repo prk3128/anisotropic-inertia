@@ -1,0 +1,13 @@
+# Build directories
+build/
+install/
+log/
+
+# IDE and editor files
+.vscode/
+*.swp
+*~
+*.pyc
+
+# Other
+/src/ros2.repos

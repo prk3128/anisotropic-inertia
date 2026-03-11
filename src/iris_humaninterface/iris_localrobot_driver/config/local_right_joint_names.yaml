@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    joint_names:
+      - local_right_joint1
+      - local_right_joint2
+      - local_right_joint3
+      - local_right_joint4
+      - local_right_joint5
+      - local_right_joint6
+      - local_right_joint7

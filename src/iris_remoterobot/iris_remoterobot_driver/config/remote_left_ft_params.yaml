@@ -1,0 +1,4 @@
+/**:
+  ros__parameters:
+    address: 192.168.50.222
+    pub_rate: 1000.0

@@ -1,0 +1,43 @@
+<launch>
+
+  <!-- Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_local" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_remoterobot_driver)/robots/avatarstation.urdf.xacro')"/>
+    <remap from="/robot_description" to="/avatarstation/robot_description"/>
+    <remap from="/joint_states" to="/avatarstation/joint_states"/>
+  </node>
+
+  <!-- WE NEED JOINT STATE PUBLISHER LATER ON -->
+
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+  <!-- RIGHTARM GROUP -->
+  <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_remoterobot_driver" exec="remote_panda_driver" output="screen">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_robot_params.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_gravity_params.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_joint_names.yaml"/>
+      <param name="mapping_type" value="Cartesian"/>
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_ft_params.yaml"/>
+      <remap from="netft_ready" to="remote/netft_ready"/>
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+
+    <node pkg="iris_teleop" exec="TeleopControllerRemote" output="screen"> 
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+      <remap from="Teleop_LocalToRemote" to="Teleop_LocalToRemote_Delayed"/>
+      <param name="popc_type" value="1.0"/>
+      <param name="controller_activate" value="true"/>
+    </node>
+
+    <node pkg="iris_teleop" exec="TimeDelayGenerator_v2" output="screen">
+      <param from="$(find-pkg-share iris_teleop)/config/TimeDelayParams.yaml"/>
+    </node>
+  </group>
+
+</launch>

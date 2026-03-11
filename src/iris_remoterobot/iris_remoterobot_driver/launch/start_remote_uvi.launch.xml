@@ -1,0 +1,65 @@
+<launch>
+
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_local" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_remoterobot_driver)/robots/avatarstation.urdf.xacro')"/>
+    <remap from="/robot_description" to="/avatarstation/robot_description"/>
+    <remap from="/joint_states" to="/avatarstation/joint_states"/>
+  </node>
+
+  <let name="ns_leftarm" value="leftarm"/>
+  <let name="ns_rightarm" value="rightarm"/>
+
+  <group>
+    <push-ros-namespace namespace="$(var ns_leftarm)"/>
+    
+    <node pkg="iris_remoterobot_driver" exec="remote_panda_uvi_driver" output="screen">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_left_robot_params.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_left_joint_names.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_left_gravity_params.yaml"/>
+      <param name="mapping_type" value="Cartesian"/>
+      
+      <param name="enable_smc" value="1"/>
+      <param name="enable_uvi" value="0"/>
+      <param name="enable_ruvi" value="0"/>
+      <param name="enable_dob" value="0"/>
+
+      <param name="use_diag_mass" value="0"/>
+
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+
+    <node pkg="iris_ft_sensor" exec="netft_node">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_left_ft_params.yaml"/>
+      <remap from="netft_ready" to="remote/netft_ready"/>
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+
+    <node pkg="iris_teleop" exec="TeleopControllerRemote" output="screen">
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+
+  </group>
+
+  <!-- RIGHTARM GROUP -->
+  <!-- <group>
+    <push-ros-namespace namespace="$(var ns_rightarm)"/>
+    <node pkg="iris_remoterobot_driver" exec="remote_panda_driver" output="screen">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_robot_params.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_gravity_params.yaml"/>
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_joint_names.yaml"/>
+      <param name="mapping_type" value="Cartesian"/>
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+    <node pkg="iris_ft_sensor" exec="netft_node">
+      <param from="$(find-pkg-share iris_remoterobot_driver)/config/remote_right_ft_params.yaml"/>
+      <remap from="netft_ready" to="remote/netft_ready"/>
+      <remap from="netft_data" to="remote/netft_data"/>
+    </node>
+
+    <node pkg="iris_teleop" exec="TeleopControllerRemote" output="screen"> 
+      <param from="$(find-pkg-share iris_teleop)/config/bimanualteleoperationParams.yaml"/>
+    </node>
+
+  </group> -->
+
+</launch>

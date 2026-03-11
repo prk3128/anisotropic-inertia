@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="avatarstation">
+
+  <xacro:include filename="panda_arm.xacro"/>
+
+  <link name="pelvis"/>
+
+  <xacro:panda_arm arm_id="remote_left" connected_to="pelvis" xyz="0 0 0" rpy="0 0 0" />
+
+  <link name="remote_left_palm"/>
+  
+  <joint name="remote_left_palm_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/> 
+    <parent link="remote_left_link8"/>
+    <child link="remote_left_palm"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,37 @@
+/**:
+  ros__parameters:
+    robot_ip: 192.168.50.221
+    joint_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+    Load_mass: 0.65
+    Load_CoM_x: 0.0
+    Load_CoM_y: 0.0
+    Load_CoM_z: 0.08
+    Cart_Pos_Stiffness: [3000.0, 0.0, 0.0
+                        ,0.0, 3000.0, 0.0
+                        ,0.0, 0.0, 3000.0]
+    Cart_Pos_Damping: [70.0, 0.0, 0.0
+                      ,0.0, 70.0, 0.0
+                      ,0.0, 0.0, 70.0]
+    Cart_Rot_Stiffness: [100.0, 0.0, 0.0
+                        ,0.0, 100.0, 0.0
+                        ,0.0, 0.0, 100.0]
+    Cart_Rot_Damping: [10.0, 0.0, 0.0
+                      ,0.0, 10.0, 0.0
+                      ,0.0, 0.0, 10.0]
+
+
+
+
+
+
+
+
+
+

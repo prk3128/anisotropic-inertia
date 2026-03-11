@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+
+  <link name="world"/>
+
+  <link name="pelvis"/>
+
+  <joint name="worldtopelvis" type="fixed">
+    <parent link="world"/>
+    <child link="pelvis"/>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:include filename="$(find iris_localrobot_driver)/robots/panda_arm.xacro"/>
+  <xacro:include filename="$(find iris_localrobot_driver)/robots/hand.xacro"/>
+
+  <xacro:panda_arm arm_id="local_left" description_pkg='iris_localrobot_driver' connected_to='pelvis' xyz='-0.205 0.066 0.262' rpy='-0.9 0.177 -0.219' safety_distance="0.02"/>
+  <xacro:panda_arm arm_id="local_right" description_pkg='iris_localrobot_driver' connected_to='pelvis' xyz='-0.205 -0.066 0.262' rpy='0.9 0.177 0.219' safety_distance="0.02"/>
+  <!-- <xacro:panda_arm arm_id="local_left" description_pkg='iris_localrobot_driver' connected_to='pelvis' xyz='0.0 0.35 0.0' rpy='0.0 0.0 0.0' safety_distance="0.02"/> -->
+  <!-- <xacro:panda_arm arm_id="local_right" description_pkg='iris_localrobot_driver' connected_to='pelvis' xyz='0.0 -0.35 0.0' rpy='0.0 0.0 0.0' safety_distance="0.02"/> -->
+
+  <link name="local_left_palm_tmp"/>
+  <joint name="local_left_eetopalm_tmp" type="fixed">
+    <parent link="local_left_link8"/>
+    <child link="local_left_palm_tmp"/>
+    <origin xyz="0 0 0.15" rpy="0.531 0 0"/>
+  </joint>
+
+  <link name="local_left_palm"/>
+  <joint name="local_left_palm_tmptopalm" type="fixed">
+    <parent link="local_left_palm_tmp"/>
+    <child link="local_left_palm"/>
+    <origin xyz="0 -0.035 0.045" rpy="1.5707 0 0"/>
+  </joint>
+
+  <link name="local_right_palm_tmp"/>
+  <joint name="local_right_eetopalm_tmp" type="fixed">
+    <parent link="local_right_link8"/>
+    <child link="local_right_palm_tmp"/>
+    <origin xyz="0 0 0.15" rpy="-0.531 0 0"/>
+  </joint>
+
+  <link name="local_right_palm"/>
+  <joint name="local_right_palm_tmptopalm" type="fixed">
+    <parent link="local_right_palm_tmp"/>
+    <child link="local_right_palm"/>
+    <origin xyz="0 0.035 0.045" rpy="-1.5707 0 0"/>
+  </joint>
+
+</robot>

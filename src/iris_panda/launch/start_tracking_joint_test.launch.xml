@@ -1,0 +1,33 @@
+<launch>
+
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher_remote" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(find-pkg-share iris_panda)/robots/telemedicine_robot.urdf.xacro')"/>
+    </node>
+
+    <node pkg="iris_ft_sensor" exec="netft_node">
+        <param name="pub_rate" value="1000.0"/>
+        <param name="address" value="192.168.50.222"/>
+    </node>
+    
+    <node pkg="iris_panda" exec="panda_tracking_joint_control" output="screen">
+        <param from="$(find-pkg-share iris_panda)/config/robot_params.yaml"/>
+        <param from="$(find-pkg-share iris_panda)/config/gravity_params.yaml"/>
+        
+        <param name="trajectory_mode" value="0"/>     <!-- 0: Joint Space Sine Wave, 1: Cartesian Space Square -->
+        
+        <param name="enable_uvi" value="1"/>          
+        <param name="use_diag_mass" value="0"/>
+
+        <param name="joint_sine_freq" value="3.0"/>
+        <param name="joint_sine_scale" value="1.8"/>
+
+        <!-- <param name="joint_sine_freq" value="3.0"/>
+        <param name="joint_sine_scale" value="2.0"/> -->
+
+        <param name="square_size" value="0.06"/>   <param name="square_t_edge" value="0.2"/>  </node>
+        
+
+    </launch>
+
+
+    <!-- JOINT scale 2.0 일 때, 3Hz 면 PD 죽음 -->

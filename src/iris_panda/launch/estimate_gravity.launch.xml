@@ -1,0 +1,14 @@
+<launch>
+
+    <node pkg="iris_ft_sensor" exec="netft_node">
+        <param name="pub_rate" value="1000.0"/>
+        <param name="address" value="192.168.50.242"/>
+    </node>
+    
+    <node pkg="iris_panda" exec="gravity_estimator" output="screen">
+        <param name="robot_ip" value="192.168.50.241"/>
+        <param name="ft_data_topic" value="/netft_data"/>
+        <param name="package_path" value="/home/iris/ros2/HS_ws/src/iris_panda"/>
+    </node>
+
+</launch>

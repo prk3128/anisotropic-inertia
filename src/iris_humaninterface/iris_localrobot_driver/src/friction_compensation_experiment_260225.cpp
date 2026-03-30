@@ -156,7 +156,7 @@ int main(int argc, char **argv)
                   0, 0, 0, 1}});
 
     // 초기 자세 설정
-    array<double, 7> q_goal;
+    std::array<double, 7> q_goal;
     q_goal[0] = 0.0;
     q_goal[1] = 0.0;
     q_goal[2] = 0.0;
@@ -180,8 +180,8 @@ int main(int argc, char **argv)
     ExponentialMovingAverageFilter mafilt_vel(7, 0.99);
 
     // [MODIFIED] Friction Compensator 객체 생성 (두 가지 타입 모두 준비)
-    vector<EBFC_Mixed> Friction_Compensator_Mixed(7);       // For Combined Mode
-    vector<EBFC_Stribeck> Friction_Compensator_Stribeck(7); // For Stribeck Mode & Logging
+    std::vector<EBFC_Mixed> Friction_Compensator_Mixed(7);       // For Combined Mode
+    std::vector<EBFC_Stribeck> Friction_Compensator_Stribeck(7); // For Stribeck Mode & Logging
 
     // 설정된 Joint ID를 0-index로 변환
     int current_estimating_joint = TARGET_JOINT_ID - 1; 

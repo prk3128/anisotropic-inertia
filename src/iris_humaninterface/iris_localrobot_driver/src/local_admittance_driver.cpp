@@ -268,7 +268,7 @@ int main(int argc, char * argv[])
 		KDL::ChainIkSolverVel_pinv iksolver_vel(kdl_chain); // Inverse velocity solver
 		KDL::ChainIkSolverPos_NR_JL iksolver_pos_nr_jl(kdl_chain,q_min,q_max,fksolver,iksolver_vel); // Maximum 200 iterations, stop at accuracy 1e-3
 
-    array<double, 7> q_goal; // JOINT GOAL POSITION FOR INITIALIZATION
+    std::array<double, 7> q_goal; // JOINT GOAL POSITION FOR INITIALIZATION
     
     if (robot_side == "left")
     {

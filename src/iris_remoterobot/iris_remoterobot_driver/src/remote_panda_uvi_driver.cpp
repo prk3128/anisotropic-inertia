@@ -142,18 +142,18 @@ int main(int argc, char * argv[])
   double Load_CoM_y = get_safe_param<double>(node, "Load_CoM_y", 0.0048964);
   double Load_CoM_z = get_safe_param<double>(node, "Load_CoM_z", 0.0413412);
 
-  vector<double> vec_Cart_Pos_Stiffness = get_safe_param<vector<double>>(node, "Cart_Pos_Stiffness", vector<double>{1000.0, 0.0, 0.0, 0.0, 1000.0, 0.0, 0.0, 0.0, 1000.0});
+  std::vector<double> vec_Cart_Pos_Stiffness = get_safe_param<std::vector<double>>(node, "Cart_Pos_Stiffness", std::vector<double>{1000.0, 0.0, 0.0, 0.0, 1000.0, 0.0, 0.0, 0.0, 1000.0});
   Matrix3d Cart_Pos_Stiffness(vec_Cart_Pos_Stiffness.data());
-  vector<double> vec_Cart_Pos_Damping = get_safe_param<vector<double>>(node, "Cart_Pos_Damping", vector<double>{10.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 10.0});
+  std::vector<double> vec_Cart_Pos_Damping = get_safe_param<std::vector<double>>(node, "Cart_Pos_Damping", std::vector<double>{10.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 10.0});
   Matrix3d Cart_Pos_Damping(vec_Cart_Pos_Damping.data());
-  vector<double> vec_Cart_Rot_Stiffness = get_safe_param<vector<double>>(node, "Cart_Rot_Stiffness", vector<double>{70.0, 0.0, 0.0, 0.0, 70.0, 0.0, 0.0, 0.0, 70.0});
+  std::vector<double> vec_Cart_Rot_Stiffness = get_safe_param<std::vector<double>>(node, "Cart_Rot_Stiffness", std::vector<double>{70.0, 0.0, 0.0, 0.0, 70.0, 0.0, 0.0, 0.0, 70.0});
   Matrix3d Cart_Rot_Stiffness(vec_Cart_Rot_Stiffness.data());
-  vector<double> vec_Cart_Rot_Damping = get_safe_param<vector<double>>(node, "Cart_Rot_Damping", vector<double>{7.0, 0.0, 0.0, 0.0, 7.0, 0.0, 0.0, 0.0, 7.0});
+  std::vector<double> vec_Cart_Rot_Damping = get_safe_param<std::vector<double>>(node, "Cart_Rot_Damping", std::vector<double>{7.0, 0.0, 0.0, 0.0, 7.0, 0.0, 0.0, 0.0, 7.0});
   Matrix3d Cart_Rot_Damping(vec_Cart_Rot_Damping.data());
 
-  vector<double> vec_Joint_Stiffness = get_safe_param<vector<double>>(node, "Joint_Stiffness", vector<double>{3000, 3000, 3000, 1000, 500, 500, 100});
+  std::vector<double> vec_Joint_Stiffness = get_safe_param<std::vector<double>>(node, "Joint_Stiffness", std::vector<double>{3000, 3000, 3000, 1000, 500, 500, 100});
   Vector7d Joint_Stiffness(vec_Joint_Stiffness.data());
-  vector<double> vec_Joint_Damping = get_safe_param<vector<double>>(node, "Joint_Damping", vector<double>{50, 50, 50, 30, 10, 10, 5});
+  std::vector<double> vec_Joint_Damping = get_safe_param<std::vector<double>>(node, "Joint_Damping", std::vector<double>{50, 50, 50, 30, 10, 10, 5});
   Vector7d Joint_Damping(vec_Joint_Damping.data());
 
   double gravity_earth_x = get_safe_param<double>(node, "gravity_earth_x", 0.0);
@@ -286,7 +286,7 @@ int main(int argc, char * argv[])
                                 {{100.0, 100.0, 100.0, 100.0, 100.0, 100.0}},
                                 {{500.0, 500.0, 500.0, 500.0, 500.0, 500.0}});
 
-    array<double, 7> q_start{0.0, -0.20294321437633855, 0.0, -1.7588073024899529, 0.0, 1.664821518977483, 0};
+    std::array<double, 7> q_start{0.0, -0.20294321437633855, 0.0, -1.7588073024899529, 0.0, 1.664821518977483, 0};
 
     if (robot_side == "left")
     {

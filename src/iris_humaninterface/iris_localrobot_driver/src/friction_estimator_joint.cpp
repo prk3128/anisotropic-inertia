@@ -97,7 +97,7 @@ int main(int argc, char **argv)
                   0, 0, 1, 0,
                   0, 0, 0, 1}});
 
-    array<double, 7> q_goal;
+    std::array<double, 7> q_goal;
     // if (robot_side == "left")
     // {
     //   q_goal[0] = 0.9274497958555741;
@@ -145,7 +145,7 @@ int main(int argc, char **argv)
     ExponentialMovingAverageFilter mafilt_wrench(6, 0.99);
     ExponentialMovingAverageFilter mafilt_vel(7, 0.99);
 
-    vector<EBFC_Mixed> Friction_Compensator;
+    std::vector<EBFC_Mixed> Friction_Compensator;
     EBFC_Mixed Friction_Compensator1;
     EBFC_Mixed Friction_Compensator2;
     EBFC_Mixed Friction_Compensator3;

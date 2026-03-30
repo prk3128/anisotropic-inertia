@@ -97,7 +97,7 @@ int main(int argc, char **argv)
                   0, 0, 1, 0,
                   0, 0, 0, 1}});
 
-    array<double, 7> q_goal;
+    std::array<double, 7> q_goal;
     if (robot_side == "left")
     {
       q_goal[0] = 0.9274497958555741;

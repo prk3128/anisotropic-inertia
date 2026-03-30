@@ -219,7 +219,7 @@ int main(int argc, char *argv[])
         robot.setEE({0, 0, 1, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1});
         robot.setK({1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1});
         
-        array<double, 7> q_goal = {{0, -0.4204836873740345, 0, -2.065243645042001, 0, 1.6994223888686217, 0}};
+        std::array<double, 7> q_goal = {{0, -0.4204836873740345, 0, -2.065243645042001, 0, 1.6994223888686217, 0}};
         MotionGenerator motion_generator(0.09, q_goal);
         robot.control(motion_generator);
         cout << "Finished moving to initial joint configuration." << endl;

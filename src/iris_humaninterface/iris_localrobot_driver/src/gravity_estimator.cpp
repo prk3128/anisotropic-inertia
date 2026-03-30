@@ -104,7 +104,7 @@ int main(int argc, char **argv)
 
       franka::Model model = robot.loadModel();
 
-      vector<array<double, 7>> q_goal_vector;
+      std::vector<std::array<double, 7>> q_goal_vector;
       if(robot_side == "right")
       {
         if (robot_place == "local")
@@ -199,7 +199,7 @@ int main(int argc, char **argv)
       }
       
 
-      vector<tuple<Eigen::Affine3d, Eigen::Vector3d, Eigen::Vector3d>> data;
+      std::vector<std::tuple<Eigen::Affine3d, Eigen::Vector3d, Eigen::Vector3d>> data;
       bool first_computation = true;
       VectorXd mg_first, g_first, com_first;
       Vector3d force_bias_first, torque_bias_first;
@@ -227,11 +227,11 @@ int main(int argc, char **argv)
           avg_pose.setZero();
 
           {
-              vector<Vector3d> forces, torques;
-              vector<Eigen::Matrix4d> poses;
+              std::vector<Vector3d> forces, torques;
+              std::vector<Eigen::Matrix4d> poses;
 
               const int num_readings = 1000;
-              vector<franka::RobotState> robot_states;
+              std::vector<franka::RobotState> robot_states;
               for (int i = 0; i < num_readings; ++i) 
               {
                   robot_state = robot.readOnce();
@@ -583,13 +583,13 @@ int main(int argc, char **argv)
       // - FINALLY, MOVE TO STARTING POSITION
       if(robot_side == "right")
       {
-          array<double, 7> q_start{0.018822042404953367, -0.20294321437633855, -0.028148480185997526, -1.7588073024899529, -0.053334423316849594, 1.664821518977483, -0.2118890734644006};
+          std::array<double, 7> q_start{0.018822042404953367, -0.20294321437633855, -0.028148480185997526, -1.7588073024899529, -0.053334423316849594, 1.664821518977483, -0.2118890734644006};
           MotionGenerator motion_generator(0.3, q_start);
           robot.control(motion_generator);
       }
       else if (robot_side == "left")
       {
-          array<double, 7> q_start{0.018822042404953367, -0.20294321437633855, -0.028148480185997526, -1.7588073024899529, -0.053334423316849594, 1.664821518977483, -0.2118890734644006};
+          std::array<double, 7> q_start{0.018822042404953367, -0.20294321437633855, -0.028148480185997526, -1.7588073024899529, -0.053334423316849594, 1.664821518977483, -0.2118890734644006};
           MotionGenerator motion_generator(0.3, q_start);
           robot.control(motion_generator);
       }

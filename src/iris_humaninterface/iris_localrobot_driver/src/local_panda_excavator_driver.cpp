@@ -412,7 +412,7 @@ int main(int argc, char *argv[])
                   0, 0, 1, 0,
                   0, 0, 0, 1}});
 
-    array<double, 7> q_goal;  // JOINT GOAL POSITION FOR INITIALIZATION
+    std::array<double, 7> q_goal;  // JOINT GOAL POSITION FOR INITIALIZATION
     if (enable_teleoperation) // IF TELEOPERATION IS ENABLED
     {
       if (mapping_type == "Cartesian")

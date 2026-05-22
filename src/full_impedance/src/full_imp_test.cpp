@@ -525,17 +525,23 @@ int main(int argc, char * argv[])
             // Ideally, switch to Damped Least Squares (J^T * (JJ^T + lambda*I)^-1) for speed if SVD is too slow.
             Eigen::Matrix<double, 7, 6> J_inv = CalculateDLSInverse(jacobian_ft, 0.0001); 
             
-            Eigen::Matrix<double, 6, 6> Lambda = J_inv.transpose() * mass * J_inv; 
+            // Eigen::Matrix<double, 6, 6> Lambda = J_inv.transpose() * mass * J_inv; 
+            Eigen::Matrix<double, 6, 6> Lambda = (jacobian_ft * mass.inverse() * jacobian_ft.transpose()).inverse(); 
             auto bias_accel = task_space_bias.update(model, robot_state);
 
             // auto Md_world = ISOTROPIC_ADM.GetInertiaDesiredInWorld(T_BaseToEE);
             // auto Bd_world = ISOTROPIC_ADM.GetDampingDesiredInWorld(T_BaseToEE);
 
-            Vector6d A_vec{5,5,5,1.0,1.0,1.0};
-            Vector6d B_vec{5,5,5,0.8,0.8,0.8};
+            Vector6d A_vec{2,2,2,0.05,0.05,0.05};
+            Vector6d B_vec{2,2,2,0.1,0.1,0.1};
 
             Eigen::Matrix<double, 6, 6> Md_world = A_vec.asDiagonal(); 
             Eigen::Matrix<double, 6, 6> Bd_world = B_vec.asDiagonal();
+
+            Matrix6d T_ = Matrix6d::Zero();
+            T_.topLeftCorner(3,3) = T_BaseToEE.rotation();
+            T_.bottomRightCorner(3,3) = T_BaseToEE.rotation();
+            Md_world = T_ * Md_world * T_.transpose();
 
             Vector6d ext_ft = Vector6d::Zero();
             ext_ft <<  T_BaseToEE.rotation()*ext_force_compensated, T_BaseToEE.rotation()*ext_torque_compensated;
@@ -546,21 +552,22 @@ int main(int argc, char * argv[])
             
             Vector6d V_world = jacobian_ft * dq;
 
-            F_ext.tail(3).setZero();
-            V_world.tail(3).setZero();
-            // Vector6d Fc = Lambda *(bias_accel +  Md_world.inverse() * (F_ext - Bd_world * jacobian_ft * dq) );
-            Vector6d Fc = Lambda *(Md_world.inverse() * (F_ext - Bd_world * V_world) );
+            // F_ext.tail(3).setZero();
+            // V_world.tail(3).setZero();
+            Vector6d Fc = Lambda *(bias_accel +  Md_world.inverse() * (F_ext - Bd_world * V_world) );
+            // Vector6d Fc = Lambda *(Md_world.inverse() * (F_ext - Bd_world * V_world) );
             // Fc.tail(3).setZero(); // ONLY FEEL FORCES, NOT TORQUES (FOR SAFETY)
             
-            Vector7d impedance_control = jacobian_ft.transpose() * (Fc - F_ext);
+            Vector7d impedance_control = jacobian_ft.transpose() * (Fc - 1.0*F_ext);
             // Vector7d impedance_control = jacobian_ft.transpose() * F_ext;
             std::cout << "External Force/Torque (World Frame): "<< std::endl << F_ext.transpose() << std::endl;
             std::cout << "Control Force/Torque (World Frame): "<< std::endl << Fc.transpose() << std::endl;
             std::cout << "Admittance Acceleration (World Frame): "<< std::endl << (F_ext - Bd_world * V_world).transpose() << std::endl;
             std::cout << "Inertia Desired Inv (World Frame): "<< std::endl << Md_world.inverse() << std::endl;
             std::cout << "Inertia Robot (World Frame): "<< std::endl << Lambda << std::endl;
+            std::cout << "J dot x q dot (World Frame): "<< std::endl << bias_accel << std::endl;
             std::cout << "Inertia Shaped (World Frame): "<< std::endl << Lambda*Md_world.inverse() << std::endl;
-            tau_cmd += 0.5*impedance_control;
+            tau_cmd += 1.0*impedance_control;
 
             auto J_T_inv = Lambda * jacobian_ft * mass.inverse();
             auto null_proj = MatrixXd::Identity(7,7) - jacobian_ft.transpose() * J_T_inv;
